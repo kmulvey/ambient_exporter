@@ -1,17 +1,27 @@
 [Unit]
 Description=Prometheus Exporter for Ambient Weather stations
 Documentation=https://github.com/kmulvey/ambient_exporter
+Wants=network-online.target
 After=network-online.target
 
 [Service]
-User=root
-Group=root
-Restart=on-failure
+DynamicUser=yes
+Type=exec
+Restart=always
+RestartSec=5s
 EnvironmentFile=-/etc/default/ambient_exporter
 Environment="AMBIENT_ADDR=:9600"
 Environment="AMBIENT_ELEVATION=0"
 Environment="AMBIENT_WIND_DIRECTION_OFFSET=0"
 ExecStart=/usr/bin/ambient_exporter -addr $AMBIENT_ADDR -elevation $AMBIENT_ELEVATION -wind-dir-offset-deg $AMBIENT_WIND_DIRECTION_OFFSET
+
+# Maximum Security Sandboxing
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=true
+ProtectControlGroups=true
 
 [Install]
 WantedBy=multi-user.target
