@@ -43,8 +43,10 @@ snapshot:
   version_template: >-
     {{- if .IsSnapshot -}}
 
+
       {{ incpatch .Version }}-snapshot
     {{- else -}}
+
 
       {{ .Version }}
     {{- end -}}
